@@ -1,74 +1,74 @@
-# Index report 2026-12-10
+# Index report 2026-12-14
 
-What Google says about every URL in the sitemap. 1321 URLs asked in this run; each line of the table counts the latest answer per URL.
+What Google says about every URL in the sitemap. 1338 URLs asked in this run; each line of the table counts the latest answer per URL.
 
 | Sitemap part | URLs | Indexed | Share | Crawled, not indexed | Discovered, not indexed | Unknown to Google | Fault | Not asked yet |
 |---|---|---|---|---|---|---|---|---|
-| sitemap-pages.xml | 61 | 56 | 92% | 0 | 2 | 3 | 0 | 0 |
-| sitemap-coaches.xml | 118 | 110 | 93% | 0 | 7 | 1 | 0 | 0 |
+| sitemap-pages.xml | 61 | 56 | 92% | 0 | 5 | 0 | 0 | 0 |
+| sitemap-coaches.xml | 118 | 110 | 93% | 0 | 8 | 0 | 0 | 0 |
 | sitemap-years.xml | 4 | 4 | 100% | 0 | 0 | 0 | 0 | 0 |
-| sitemap-lessons.xml | 1158 | 547 | 47% | 187 | 0 | 424 | 0 | 0 |
-| sitemap-lessons-tail.xml | 1078 | 451 | 42% | 60 | 155 | 412 | 0 | 0 |
-| all | 2419 | 1168 | 48% | 247 | 164 | 840 | 0 | 0 |
+| sitemap-lessons.xml | 1158 | 668 | 58% | 211 | 37 | 242 | 0 | 0 |
+| sitemap-lessons-tail.xml | 1078 | 769 | 71% | 69 | 177 | 62 | 1 | 0 |
+| all | 2419 | 1607 | 66% | 280 | 227 | 304 | 1 | 0 |
 
-## Needs a fix (0)
+## Needs a fix (1)
 
-None.
+- **new** `/watch/ETr5LDhNAM4/` Server error (5xx)
 
 ## Dropped out of the index since the last answer (0)
 
 None.
 
-## Newly indexed (178)
+## Newly indexed (439)
 
-- `/watch/-2U27AI7Xts/`
-- `/watch/-aj9LlD_Lmc/`
-- `/watch/-tRiIFkIhOc/`
-- `/watch/-xGFmKvry1Q/`
-- `/watch/0B3aC1fSdQE/`
-- `/watch/0JWhMMdDCiY/`
-- `/watch/0Lb9LkROgns/`
-- `/watch/0fFzEcmgRU4/`
-- `/watch/0pTsyYMMtIA/`
-- `/watch/0vJn7x-wvp4/`
-- `/watch/1XT9Jy3MKrw/`
-- `/watch/1_KD2oTHa8g/`
-- `/watch/1nyIpJSB5KM/`
-- `/watch/2W759mFusLw/`
-- `/watch/2enRq2_m_-Q/`
-- `/watch/2jvCZElWRtk/`
-- `/watch/2qWcpYPfvWA/`
-- `/watch/2wvUfnW3XtI/`
-- `/watch/3Q5uwufbFCA/`
-- `/watch/4L3Gxn9hkgo/`
-- `/watch/55NOwP7fQbQ/`
-- `/watch/5FTMchSLlfM/`
-- `/watch/5h3bG9OSlxM/`
-- `/watch/5izQ1oLJV7M/`
-- `/watch/5zZ4cw-yoJA/`
-- `/watch/7-2ZCXBtpqQ/`
-- `/watch/74zhnctCnRk/`
-- `/watch/7SHCb1XUuzI/`
-- `/watch/7YE6Yxs7SpY/`
-- `/watch/7pbkEuD0NiE/`
-- `/watch/8AeVTrV5Ozg/`
-- `/watch/9EqzhA9XElI/`
-- `/watch/9abZJtuA28U/`
-- `/watch/Ak2LFkmnClI/`
-- `/watch/B-u7pbt6fJo/`
-- `/watch/B2k0jziZoPA/`
-- `/watch/BBbSwvV3bJI/`
-- `/watch/Cp0z4ljJatc/`
-- `/watch/D8Evs5srjAQ/`
-- `/watch/DOhCx0LhMDs/`
-- `/watch/DfV6YffQ6sY/`
-- `/watch/DkMpNM7WTDg/`
-- `/watch/E1NEMFpK5Wk/`
-- `/watch/EMs-TxHoqJM/`
-- `/watch/EdHqc7EarD0/`
-- `/watch/Eg8J-pda9B0/`
-- `/watch/EuETqbfpFO0/`
-- `/watch/EzPy4AECuMI/`
-- `/watch/F-vrMqLbnWw/`
-- `/watch/FB68o9aSHG0/`
-- … 128 more
+- `/watch/-76bMOcwCdc/`
+- `/watch/-JsaaIV-i4o/`
+- `/watch/-SwO_RUwieE/`
+- `/watch/-_m0Vedy1y0/`
+- `/watch/-jy7YeqjUFA/`
+- `/watch/-oz-bdGd-bY/`
+- `/watch/-pcr1CvX9rc/`
+- `/watch/0-LiKsN3u5I/`
+- `/watch/08rpqW2Z9Vw/`
+- `/watch/0NnksQlNL4s/`
+- `/watch/0OB6DP8XvjM/`
+- `/watch/0SXCwjBzn_M/`
+- `/watch/0SxsJ5f18Fo/`
+- `/watch/0TgAZELU2nM/`
+- `/watch/0jS-inXHa5I/`
+- `/watch/0oAB6mSu4Eo/`
+- `/watch/0uPmerNdvhk/`
+- `/watch/10LXIJxgucI/`
+- `/watch/1Dzde1T5hBQ/`
+- `/watch/1Lp0S8D71EQ/`
+- `/watch/1Pj28UxpCGc/`
+- `/watch/1Z9hdbLCpKQ/`
+- `/watch/1ZtBQnpGQJI/`
+- `/watch/1d0MhjE1Jzs/`
+- `/watch/1g8yzJNiNTw/`
+- `/watch/1ppOgVD1Dn0/`
+- `/watch/1rNdKIKQla0/`
+- `/watch/1yz5JKW7Fs0/`
+- `/watch/223EvekS7h0/`
+- `/watch/23wg0XbG3zw/`
+- `/watch/2EsCqv-26XE/`
+- `/watch/2FFpLOmYfTI/`
+- `/watch/2I9cKtJx84g/`
+- `/watch/32VCbn5zajQ/`
+- `/watch/360Sd1_UCEY/`
+- `/watch/37VNhoqqdAA/`
+- `/watch/3C5hqfTJyL0/`
+- `/watch/3GrVsNeatDM/`
+- `/watch/3aMdJ5XLxqY/`
+- `/watch/3jCGgNl0h0k/`
+- `/watch/3nk_OC1fjNw/`
+- `/watch/3oiFmlOah3Y/`
+- `/watch/3pW6O_YHdPI/`
+- `/watch/3ta4LBu3joY/`
+- `/watch/3v1x-m3olxY/`
+- `/watch/3zn6LtFfRqQ/`
+- `/watch/4GQ2GxL2ihg/`
+- `/watch/4GZ8hF9dmAk/`
+- `/watch/4NA1GIY2mJ0/`
+- `/watch/4TBsYH66hXw/`
+- … 389 more
