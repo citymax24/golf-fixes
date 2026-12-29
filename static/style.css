@@ -1907,3 +1907,12 @@ h2.row{font-size:24px;line-height:28px;font-weight:800;letter-spacing:-.02em;wor
   }
 }
 @keyframes gvdot{from{opacity:0}}
+/* coach page: what golfers say, below the lesson list */
+.prose.ctx{margin-top:48px}
+.prose .cwhy{list-style:none;padding:0;margin:0 0 16px}
+.prose .cwhy li+li{margin-top:24px}
+.cwhy h3{font-size:16px;line-height:24px;font-weight:700;margin:0}
+.cwhy p{margin:4px 0 8px}
+.cwhy blockquote.tq{margin:0}
+.prose .tq cite a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.prose.ctx li>a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}

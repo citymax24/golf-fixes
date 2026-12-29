@@ -19,7 +19,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium, devices } = require('playwright');
 
 const ROOT = path.join(__dirname, '..', '_site');
-const PAGES = ['/', '/fix/slice/', '/fix/chipping/', '/watch/DFwz9o5QWzg/', '/coaches/', '/coach/athletic-motion-golf/', '/plans/',
+const PAGES = ['/', '/fix/slice/', '/fix/chipping/', '/watch/DFwz9o5QWzg/', '/coaches/', '/coach/athletic-motion-golf/', '/coach/drkwongolf/', '/plans/',
   '/plan/chipping/', '/categories/', '/browse/', '/search/?q=slice', '/guides/best-golf-drills/', '/about/', '/privacy/',
   '/settings/', '/year/2025/', '/404.html'];
 const WIDTHS = [[320, 'light', true], [390, 'dark', true], [768, 'light', false], [1280, 'dark', false], [1440, 'light', false]];
