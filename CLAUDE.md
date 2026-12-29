@@ -104,7 +104,7 @@ The data files above are produced by the monthly pipeline run in a separate priv
   on several indexable pages, and on indexable pages that nothing links to.
 
 ## Privacy, comments, legal texts
-- Video pages show short excerpts of public Reddit comments and problem pages quote post titles, always without
+- Video and coach pages show short excerpts of public Reddit comments and problem pages quote post titles, always without
   usernames and always linked to the original. Removal process: the About page (`#removal`), by email or GitHub issue;
   removal happens in the next data update. Never add an author name, user link or `u/` mention to a page or to data.
 - Do not render new data fields on pages without checking that they contain no usernames.

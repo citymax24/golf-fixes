@@ -775,7 +775,8 @@ def rank_ctx(v):
     return f'<a class="rctx" href="{BASE}/fix/{PNAME[k]["slug"]}/">#{i + 1} for {e(PNAME[k]["name"])}</a> · '
 
 
-def top_quote(v):
+def pick_quote(v):
+    """The most useful golfer quote for a lesson as (quote, comment), or None."""
     card = (CARDS.get(v["vid"]) or {}).get("comments", {})
     best = None
     for c in COMMENTS.get(v["vid"]) or []:
@@ -785,9 +786,15 @@ def top_quote(v):
             score = (2 if c["l"] == "Says it fixed it" else 1) + min(c.get("s", 0), 50) / 25
             if not best or score > best[0]:
                 best = (score, cc["quote"], c)
+    return best and best[1:]
+
+
+def top_quote(v):
+    best = pick_quote(v)
     if not best:
         return ""
-    return f'<blockquote class="tq">“{e(best[1])}”<cite>r/{e(best[2]["sub"])}{f" · ▲ {best[2]['s']}" if best[2].get("s", 0) >= 5 else ""}</cite></blockquote>'
+    q, c = best
+    return f'<blockquote class="tq">“{e(q)}”<cite>r/{e(c["sub"])}{f" · ▲ {c['s']}" if c.get("s", 0) >= 5 else ""}</cite></blockquote>'
 
 
 def plan_bar(pl, v):
@@ -1061,6 +1068,56 @@ def build_badges_page():
         open(os.path.join(d, "index.html"), "w").write(f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={e(t)}"><link rel="canonical" href="{e(t)}"><a href="{e(t)}">Continue</a>')
 
 
+def coach_when(c):
+    """One sentence on when golfers recommended the channel, from the counts per year. Empty with fewer than two years."""
+    ys = Counter()
+    for v in c["videos"]:
+        for y, x in YDATA.get(v["vid"], {}).items():
+            ys[y] += x[0]
+    ys = +ys
+    if len(ys) < 2:
+        return ""
+    top = max(ys.values())
+    best = [y for y in sorted(ys) if ys[y] == top]
+    peak = f", most often in {best[0]} ({top:,} recommendations)" if len(best) == 1 and top > 1 else ""
+    return f"Golfers recommended these lessons between {min(ys)} and {max(ys)}{peak}."
+
+
+def coach_start(c, vids):
+    """What golfers say about the coach's most recommended lessons: why they recommend each one, and one quote linked to its comment."""
+    items = []
+    for v in vids:
+        why = (CARDS.get(v["vid"]) or {}).get("why")
+        if not why:
+            continue
+        q = pick_quote(v)
+        quote = (f'<blockquote class="tq">“{e(BAD.sub(lambda m: m.group(0)[0] + "*" * (len(m.group(0)) - 1), q[0]))}”<cite>r/{e(q[1]["sub"])} · {q[1]["y"]} · '
+                 f'<a href="{e(q[1]["u"])}" target="_blank" rel="noopener nofollow">View on Reddit</a></cite></blockquote>') if q else ""
+        items.append(f'<li><h3><a href="{BASE}/watch/{v["vid"]}/">{e(nice(v["title"]))}</a></h3><p>{e(why)}</p>{quote}</li>')
+        if len(items) == 3:
+            break
+    if not items:
+        return ""
+    return (f'<h2>Why golfers recommend {e(c["name"])}</h2><ul class="cwhy">{"".join(items)}</ul>'
+            f'<p class="dim small">AI summaries of what golfers said. Quotes are excerpts of public comments, without usernames. Want yours removed? See <a href="{BASE}/about/#removal">About</a>.</p>')
+
+
+def coach_problems(s, c):
+    """The coach's best placed lesson for each problem they are ranked for, with its position among all lessons for that problem."""
+    rows = []
+    for p in PROBLEMS:
+        r = by_problem.get(p["key"]) or []
+        i = next((i for i, x in enumerate(r) if x[3]["cs"] == s), None)
+        if i is not None:
+            rows.append((r[i][1], i + 1, p, r[i][3]))
+    rows.sort(key=lambda x: (-x[0], x[1]))
+    if not rows:
+        return ""
+    lis = "".join(f'<li><a href="{BASE}/fix/{p["slug"]}/">{e(p["name"])}</a>: <a href="{BASE}/watch/{v["vid"]}/">{e(trunc(nice(v["title"]), 70))}</a>. '
+                  f'Recommended by {n} golfers, #{i} of {p["video_count"]} lessons.</li>' for n, i, p, v in rows[:8])
+    return f'<h2>Which lesson for which problem</h2><ul>{lis}</ul>'
+
+
 def build_coach(s, c):
     vids = sorted([v for v in c["videos"]], key=lambda v: -v["recs"])[:48]
     tops = "".join(f'<a class="ix" href="{BASE}/fix/{PNAME[t]["slug"]}/">{e(PNAME[t]["name"])}<sup>{n:,}</sup></a>' for t, n in c["topics"].most_common(8) if t in PNAME and by_problem.get(t))
@@ -1074,6 +1131,9 @@ def build_coach(s, c):
 {awards_strip(s)}{badge_kit(s, c)}
 <section class="ldb ldbp">{LDK}<ol class="ldl{" long10" if len(vids) > 12 else ""}" id="rest">{"".join(board_row(v, v["recs"], v.get("success", 0), i, mx) for i, v in enumerate(vids, 1))}</ol></section>
 {f'<p class="more"><button class="pill inl" id="showall" aria-controls="rest">Show all {len(vids)} lessons</button></p>' if len(vids) > 12 else ''}"""
+    when = coach_when(c)
+    more = coach_start(c, vids) + coach_problems(s, c) + (f"<p>{when}</p>" if when else "")
+    body += f'\n<section class="prose ctx">{more}</section>' if more else ""
     top3 = ", ".join(PNAME[t]["name"].lower() for t, _ in c["topics"].most_common(3) if t in PNAME)
     page(f"/coach/{s}/", fit(f"{c['name']}: Best Golf Lessons, Ranked by Golfers | {SITE['name']}", f"{c['name']}: Best Lessons, Ranked by Golfers",
                              f"{c['name']}: Best Golf Lessons", f"{c['name']} | {SITE['name']}"),
@@ -1194,10 +1254,10 @@ def build_text():
 <li><b>Count independent golfers.</b> Each golfer counts once per video. A lesson needs at least {MIN} different golfers recommending it for a problem. Videos shorter than {CLIP_S} seconds are clips, not lessons: they keep their page but are not ranked.</li>
 <li><b>Add context.</b> An AI model labels each lesson's type (drill, explainer, live lesson, pro swing …), level and a one-line summary, and builds short fix plans from the top lessons.</li>
 <li><b>Rank per problem</b> by those recommendations, with extra weight when golfers report it actually fixed their problem.</li></ol>
-<h2>Promises</h2><p>Nobody can pay to rank higher. Sponsored content or affiliate links, if they ever appear, are labeled and kept out of the rankings. Video pages show short excerpts of public Reddit comments and problem pages quote a few post titles, without usernames, always linked to the original. Ask and we'll remove yours.</p>
+<h2>Promises</h2><p>Nobody can pay to rank higher. Sponsored content or affiliate links, if they ever appear, are labeled and kept out of the rankings. Video and coach pages show short excerpts of public Reddit comments and problem pages quote a few post titles, without usernames, always linked to the original. Ask and we'll remove yours.</p>
 <h2>Your data</h2><p>Liked, history and watch later are stored only in your browser.</p>
 <h2>Creators</h2><p>Video pages show a small preview image of each lesson, stored on this site, always linking to the video on YouTube. If you are a creator and want a preview image or your channel removed, email <a href="mailto:hello@golfvotes.com?subject=GolfVotes%20creator%20request">hello@golfvotes.com</a>; it will be removed in the next update.</p>
-<h2 id="removal">Comments</h2><p>Video pages show short excerpts of public Reddit comments, without usernames, always linked to the original. Problem pages quote a few post titles the same way. If you wrote one and want it removed, email <a href="mailto:hello@golfvotes.com?subject=GolfVotes%20comment%20removal">hello@golfvotes.com</a> or open an issue at <a href="https://github.com/citymax24/golf-fixes/issues">GitHub</a>, with the link to your comment or post. It will be removed in the next update.</p>
+<h2 id="removal">Comments</h2><p>Video and coach pages show short excerpts of public Reddit comments, without usernames, always linked to the original. Problem pages quote a few post titles the same way. If you wrote one and want it removed, email <a href="mailto:hello@golfvotes.com?subject=GolfVotes%20comment%20removal">hello@golfvotes.com</a> or open an issue at <a href="https://github.com/citymax24/golf-fixes/issues">GitHub</a>, with the link to your comment or post. It will be removed in the next update.</p>
 <h2>Keyboard shortcuts</h2><p><kbd>/</kbd> search · <kbd>h</kbd> home · <kbd>k</kbd> play · <kbd>l</kbd> like · <kbd>w</kbd> watch later · <kbd>?</kbd> all shortcuts · <kbd>Esc</kbd> close</p></div>"""
     page("/about/", f"About | {SITE['name']}", "How GolfVotes ranks golf lessons by independent recommendations.", about)
     page("/privacy/", f"Privacy | {SITE['name']}", "How GolfVotes handles your data: no cookies, no tracking, YouTube videos load only when you click play.", f"""<div class="prose"><h1 class="ptitle">Privacy</h1>
@@ -1211,7 +1271,7 @@ def build_text():
 <h2>Your rights</h2>
 <p>You have the right to access, rectification, erasure, restriction of processing, data portability and to object to processing based on legitimate interests (Art. 15–21 GDPR). Because we do not store personal data about visitors, there is usually nothing to hand out or delete, but write to the address below and we will check. You can also complain to a data protection authority, for example the Hessian Commissioner for Data Protection and Freedom of Information (Wiesbaden).</p>
 <h2>Reddit comments</h2>
-<p>Video pages quote short excerpts of public Reddit comments, and problem pages quote a few titles of public Reddit posts, from {subs}. With each comment we show the year, the community, the title of its thread and, for popular comments, the number of upvotes. Every quote links to the original. We publish no usernames. The link leads to the original on Reddit, where the author's username is visible, so we treat these quotes as personal data.</p>
+<p>Video and coach pages quote short excerpts of public Reddit comments, and problem pages quote a few titles of public Reddit posts, from {subs}. With each comment on a video page we show the year, the community, the title of its thread and, for popular comments, the number of upvotes; coach pages show the year and the community. Every quote links to the original. We publish no usernames. The link leads to the original on Reddit, where the author's username is visible, so we treat these quotes as personal data.</p>
 <p>The quotes come from the public pages of Reddit, not from the authors themselves. An AI model read each comment to decide whether it recommends a lesson, which problem it is about and whether the golfer says it fixed it; see <a href="{BASE}/about/">About</a>. We use the quotes to show which lessons golfers recommend to each other and to let you check every recommendation at its source. Legal basis is our legitimate interest in that (Art. 6(1)(f) GDPR). The quotes are published on this website and in its public data repository, both hosted by GitHub, and stay online until the author asks for removal or we take the page down.</p>
 <p>If you wrote one of them, you can object and ask for removal at any time (Art. 17 and 21 GDPR), by email or on GitHub; see <a href="{BASE}/about/#removal">About</a>. It will be removed in the next update. The rights listed above apply to you as well. We publish this notice here because writing to every author individually would take a disproportionate effort (Art. 14(5)(b) GDPR).</p>
 <p>{e(SITE.get('privacy_contact', ''))}</p></div>""")
