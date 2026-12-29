@@ -1083,12 +1083,15 @@ def coach_when(c):
     return f"Golfers recommended these lessons between {min(ys)} and {max(ys)}{peak}."
 
 
+RANK_CLAIM = re.compile(r"\b(most[- ]recommended|top[- ]recommended|number one|no\. ?1|#1)\b", re.I)
+
+
 def coach_start(c, vids):
     """What golfers say about the coach's most recommended lessons: why they recommend each one, and one quote linked to its comment."""
     items = []
     for v in vids:
         why = (CARDS.get(v["vid"]) or {}).get("why")
-        if not why:
+        if not why or RANK_CLAIM.search(why):  # the texts are fixed, the ranks below are live: a claimed rank could contradict them
             continue
         q = pick_quote(v)
         quote = (f'<blockquote class="tq">“{e(BAD.sub(lambda m: m.group(0)[0] + "*" * (len(m.group(0)) - 1), q[0]))}”<cite>r/{e(q[1]["sub"])} · {q[1]["y"]} · '
@@ -1114,7 +1117,7 @@ def coach_problems(s, c):
     if not rows:
         return ""
     lis = "".join(f'<li><a href="{BASE}/fix/{p["slug"]}/">{e(p["name"])}</a>: <a href="{BASE}/watch/{v["vid"]}/">{e(trunc(nice(v["title"]), 70))}</a>. '
-                  f'Recommended by {n} golfers, #{i} of {p["video_count"]} lessons.</li>' for n, i, p, v in rows[:8])
+                  f'Recommended by {n} golfers, #{i} of {p["video_count"]} lesson{"s" if p["video_count"] != 1 else ""}.</li>' for n, i, p, v in rows[:8])
     return f'<h2>Which lesson for which problem</h2><ul>{lis}</ul>'
 
 
